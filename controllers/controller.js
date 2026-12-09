@@ -8,6 +8,9 @@ const SITE_URL = (
   process.env.SITE_URL || "https://binary-color-generator.vercel.app"
 ).replace(/\/+$/, "");
 
+const APP_DESCRIPTION =
+  "The Binary Color Generator is an interactive web tool that converts 8-bit binary channels and color names into live 24-bit RGB previews and HEX codes.";
+
 // ============ PAGE ROUTE HANDLERS ============
 
 /**
@@ -15,9 +18,8 @@ const SITE_URL = (
  */
 function getHomePage(req, res) {
   res.render("pages/home", {
-    title: "Binary Color Generator | 24-Bit Binary to RGB & HEX Converter",
-    description:
-      "Convert 8-bit binary strings and 500+ named colors into live 24-bit RGB previews, HEX codes, and binary breakdowns. Free interactive educational color engine.",
+    title: "Binary Color Generator",
+    description: APP_DESCRIPTION,
     canonicalPath: "/",
     activePage: "home",
   });
@@ -26,9 +28,8 @@ function getHomePage(req, res) {
 /* Render the color generator page (embeds the existing public/index.html functionality) */
 function getGeneratorPage(req, res) {
   res.render("pages/color-generator", {
-    title: "Binary to RGB Color Generator | 8-Bit & Name Converter",
-    description:
-      "Generate live digital colors from 8-bit Red, Green, and Blue binary channels or 500+ color names. Instant decimal, HEX code, and 24-bit binary conversion.",
+    title: "Color Generator | Binary Color Generator",
+    description: APP_DESCRIPTION,
     canonicalPath: "/generator",
     activePage: "generator",
   });
@@ -37,9 +38,8 @@ function getGeneratorPage(req, res) {
 /* Render the about page */
 function getAboutPage(req, res) {
   res.render("pages/about", {
-    title: "About Binary Colors | How 8-Bit Binary Maps to 24-Bit RGB",
-    description:
-      "Learn how computers convert 8-bit binary bytes into 16.7 million 24-bit RGB colors, decimal channels, and hexadecimal codes with the Binary Color Generator.",
+    title: "About | Binary Color Generator",
+    description: APP_DESCRIPTION,
     canonicalPath: "/about",
     activePage: "about",
   });
@@ -47,9 +47,8 @@ function getAboutPage(req, res) {
 
 function getDashboardPage(req, res) {
   res.render("pages/home", {
-    title: "Binary Color Generator | 24-Bit Binary to RGB & HEX Converter",
-    description:
-      "Convert 8-bit binary strings and 500+ named colors into live 24-bit RGB previews, HEX codes, and binary breakdowns. Free interactive educational color engine.",
+    title: "Binary Color Generator",
+    description: APP_DESCRIPTION,
     canonicalPath: "/",
     activePage: "dashboard",
     error: null,

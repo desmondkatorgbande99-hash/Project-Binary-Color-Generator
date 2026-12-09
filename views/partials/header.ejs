@@ -3,10 +3,10 @@
   const resolvedBaseUrl = (typeof siteUrl !== 'undefined' && siteUrl) ? siteUrl : 'https://binary-color-generator.vercel.app';
   const resolvedPath = (typeof canonicalPath !== 'undefined' && canonicalPath) ? canonicalPath : '/';
   const resolvedUrl = `${resolvedBaseUrl}${resolvedPath === '/' ? '/' : resolvedPath}`;
-  const resolvedTitle = (typeof title !== 'undefined' && title) ? title : 'Binary Color Generator | 24-Bit Binary to RGB & HEX Converter';
+  const resolvedTitle = (typeof title !== 'undefined' && title) ? title : 'Binary Color Generator';
   const resolvedDesc = (typeof description !== 'undefined' && description)
     ? description
-    : 'Convert 8-bit binary strings and 500+ named colors into live 24-bit RGB previews, HEX codes, and binary breakdowns.';
+    : 'The Binary Color Generator is an interactive web tool that converts 8-bit binary channels and color names into live 24-bit RGB previews and HEX codes.';
   const ogImageUrl = `${resolvedBaseUrl}/og-image.png`;
   const robotsPolicy = (typeof noindex !== 'undefined' && noindex) ? 'noindex, nofollow' : 'index, follow';
 %>
