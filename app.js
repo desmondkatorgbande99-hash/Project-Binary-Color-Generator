@@ -17,9 +17,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// MAKE CURRENT YEAR AVAILABLE IN ALL TEMPLATES
+// MAKE COMMON SITE LOCALS AVAILABLE IN ALL TEMPLATES
+const SITE_URL = (
+  process.env.SITE_URL || "https://binary-color-generator.vercel.app"
+).replace(/\/+$/, "");
+
 app.use((req, res, next) => {
   res.locals.currentYear = new Date().getFullYear();
+  res.locals.siteUrl = SITE_URL;
+  res.locals.googleSiteVerification =
+    process.env.GOOGLE_SITE_VERIFICATION || "";
   next();
 });
 
@@ -33,7 +40,11 @@ app.get("/dashboard", (req, res) => res.redirect("/"));
 // FALLBACK FOR UNDEFINED ROUTES
 app.use((req, res) => {
   res.status(404).render("pages/404", {
-    title: "404 Not Found | Binary Color Generator",
+    title: "Page Not Found | Binary Color Generator",
+    description:
+      "The requested page could not be found on Binary Color Generator. Return home or launch the interactive 24-bit binary color tool.",
+    canonicalPath: "/",
+    noindex: true,
     activePage: "home",
   });
 });

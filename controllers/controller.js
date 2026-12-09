@@ -4,6 +4,10 @@
 const path = require("path");
 const colorService = require("../services/colorService");
 
+const SITE_URL = (
+  process.env.SITE_URL || "https://binary-color-generator.vercel.app"
+).replace(/\/+$/, "");
+
 // ============ PAGE ROUTE HANDLERS ============
 
 /**
@@ -11,7 +15,10 @@ const colorService = require("../services/colorService");
  */
 function getHomePage(req, res) {
   res.render("pages/home", {
-    title: "Home | Binary Color Generator",
+    title: "Binary Color Generator | 24-Bit Binary to RGB & HEX Converter",
+    description:
+      "Convert 8-bit binary strings and 500+ named colors into live 24-bit RGB previews, HEX codes, and binary breakdowns. Free interactive educational color engine.",
+    canonicalPath: "/",
     activePage: "home",
   });
 }
@@ -19,7 +26,10 @@ function getHomePage(req, res) {
 /* Render the color generator page (embeds the existing public/index.html functionality) */
 function getGeneratorPage(req, res) {
   res.render("pages/color-generator", {
-    title: "Color Generator | Binary Color Generator",
+    title: "Binary to RGB Color Generator | 8-Bit & Name Converter",
+    description:
+      "Generate live digital colors from 8-bit Red, Green, and Blue binary channels or 500+ color names. Instant decimal, HEX code, and 24-bit binary conversion.",
+    canonicalPath: "/generator",
     activePage: "generator",
   });
 }
@@ -27,18 +37,57 @@ function getGeneratorPage(req, res) {
 /* Render the about page */
 function getAboutPage(req, res) {
   res.render("pages/about", {
-    title: "About | Binary Color Generator",
+    title: "About Binary Colors | How 8-Bit Binary Maps to 24-Bit RGB",
+    description:
+      "Learn how computers convert 8-bit binary bytes into 16.7 million 24-bit RGB colors, decimal channels, and hexadecimal codes with the Binary Color Generator.",
+    canonicalPath: "/about",
     activePage: "about",
   });
 }
 
 function getDashboardPage(req, res) {
   res.render("pages/home", {
-    title: "Dashboard | Binary Color Generator",
+    title: "Binary Color Generator | 24-Bit Binary to RGB & HEX Converter",
+    description:
+      "Convert 8-bit binary strings and 500+ named colors into live 24-bit RGB previews, HEX codes, and binary breakdowns. Free interactive educational color engine.",
+    canonicalPath: "/",
     activePage: "dashboard",
     error: null,
     colorData: null,
   });
+}
+
+/* Serve XML sitemap for search engines */
+function getSitemapXml(req, res) {
+  const pages = [
+    { path: "/", changefreq: "weekly", priority: "1.0" },
+    { path: "/generator", changefreq: "weekly", priority: "0.9" },
+    { path: "/about", changefreq: "monthly", priority: "0.8" },
+  ];
+  const lastmod = "2026-12-09";
+  const urls = pages
+    .map(
+      (p) => `  <url>
+    <loc>${SITE_URL}${p.path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+    )
+    .join("\n");
+
+  res.type("application/xml; charset=utf-8").send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  );
+}
+
+/* Serve robots.txt for search engine crawlers */
+function getRobotsTxt(req, res) {
+  res
+    .type("text/plain; charset=utf-8")
+    .send(
+      `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+    );
 }
 
 /* Serve the original standalone app */
@@ -129,6 +178,8 @@ module.exports = {
   getAboutPage,
   getDashboardPage,
   getOriginalApp,
+  getSitemapXml,
+  getRobotsTxt,
   // API handlers
   generateColorFromBinary,
   generateColorFromName,
