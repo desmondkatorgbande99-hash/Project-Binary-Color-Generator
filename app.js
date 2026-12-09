@@ -26,7 +26,8 @@ app.use((req, res, next) => {
   res.locals.currentYear = new Date().getFullYear();
   res.locals.siteUrl = SITE_URL;
   res.locals.googleSiteVerification =
-    process.env.GOOGLE_SITE_VERIFICATION || "";
+    process.env.GOOGLE_SITE_VERIFICATION ||
+    "WwUhAlTrxz28kvjPOCrhldPKTSJHLPS3-d0QSE7lZAU";
   next();
 });
 
